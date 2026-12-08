@@ -1,12 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Calendar, MapPin } from "lucide-react";
-import { WEDDING_CONFIG, WEDDING_IMAGES } from "@/config/wedding";
+import { WEDDING_CONFIG, WEDDING_RESPONSIVE_IMAGES } from "@/config/wedding";
 import {
+  CornerFiligreeSvg,
   IndianToranSvg,
   JharokhaArchSvg,
   LotusDividerSvg,
   StationerySealSvg,
 } from "@/components/decorations/EditorialArt";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 /**
  * Section 2 — The Formal Invitation.
@@ -36,7 +38,12 @@ export function InvitationSection() {
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-2.5 border border-[#C8553D]/25"
-            />
+            >
+              <CornerFiligreeSvg className="absolute top-1 left-1 w-7 h-7 opacity-70" />
+              <CornerFiligreeSvg className="absolute top-1 right-1 w-7 h-7 rotate-90 opacity-70" />
+              <CornerFiligreeSvg className="absolute bottom-1 left-1 w-7 h-7 -rotate-90 opacity-70" />
+              <CornerFiligreeSvg className="absolute bottom-1 right-1 w-7 h-7 rotate-180 opacity-70" />
+            </div>
 
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-4 border-b border-[#4E1E22]/20 pb-3.5">
@@ -71,7 +78,7 @@ export function InvitationSection() {
                   </p>
                 </div>
 
-                <h2 className="pt-1 font-serif text-5xl sm:text-7xl font-semibold leading-[0.98] tracking-tight text-[#4E1E22]">
+                <h2 className="pt-1 font-serif text-4xl sm:text-5xl xl:text-[3.75rem] font-semibold leading-[1.02] tracking-tight text-[#4E1E22]">
                   {WEDDING_CONFIG.couple.groom}
                   <span className="block sm:inline sm:mx-3 font-normal italic text-[#E96B4B]">
                     &amp;
@@ -140,9 +147,10 @@ export function InvitationSection() {
               />
 
               <div className="jharokha-arch-top relative aspect-[4/5] overflow-hidden border-2 border-[#4E1E22]/50 bg-[#F5C85B] stationery-card">
-                <img
-                  src={WEDDING_IMAGES.heroCouple}
+                <ResponsiveImage
+                  asset={WEDDING_RESPONSIVE_IMAGES.heroCouple}
                   alt="Aarav and Meera dressed in Indian wedding attire in Jaipur"
+                  priority
                   className="h-full w-full object-cover"
                 />
                 <JharokhaArchSvg
@@ -151,7 +159,7 @@ export function InvitationSection() {
                 />
               </div>
 
-              <div className="absolute -bottom-5 -right-2 sm:-right-6 z-10 rotate-6">
+              <div className="absolute -bottom-5 -right-2 sm:-right-6 z-10 rotate-6 transition-transform duration-500 hover:rotate-12">
                 <StationerySealSvg
                   className="w-22 h-22 sm:w-24 sm:h-24 rounded-full stationery-pill"
                   fillColor="#F5C85B"

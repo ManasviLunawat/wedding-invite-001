@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { ThreeErrorBoundary } from "@/components/three/ThreeErrorBoundary";
@@ -20,7 +20,7 @@ const PETAL_COLORS = [
   "#F5C85B", // haldi butter gold
   "#FFF7EA", // mogra ivory jasmine
   "#D96B59", // hibiscus vermilion
-];
+] as const;
 
 function createCurvedPetalGeometry(): THREE.BufferGeometry {
   const shape = new THREE.Shape();
@@ -29,12 +29,11 @@ function createCurvedPetalGeometry(): THREE.BufferGeometry {
   shape.bezierCurveTo(0.06, 0.42, -0.06, 0.42, -0.16, 0.34);
   shape.bezierCurveTo(-0.34, 0.14, -0.24, -0.22, 0, -0.34);
 
-  const geom = new THREE.ShapeGeometry(shape, 14);
+  const geom = new THREE.ShapeGeometry(shape, 10);
   const pos = geom.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    // Gentle organic cup & tip curl so petals look sculpted, never flat plastic
     const cup = (x * x) * 0.48 - (y * y) * 0.22 + Math.sin((y + 0.34) * 3.1) * 0.05;
     pos.setZ(i, cup);
   }
@@ -57,12 +56,35 @@ function PetalField({
 }: PetalFieldProps) {
   const worldRef = useRef<THREE.Group>(null);
   const petalRefs = useRef<(THREE.Mesh | null)[]>([]);
+
+  // Share 1 geometry + 5 materials across all petals and dispose on unmount
   const petalGeometry = useMemo(() => createCurvedPetalGeometry(), []);
+  const materials = useMemo(
+    () =>
+      PETAL_COLORS.map(
+        (color) =>
+          new THREE.MeshStandardMaterial({
+            color,
+            roughness: 0.58,
+            metalness: 0.04,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.92,
+          })
+      ),
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      petalGeometry.dispose();
+      materials.forEach((m) => m.dispose());
+    };
+  }, [petalGeometry, materials]);
 
   const petals = useMemo<PetalSpec[]>(() => {
     const items: PetalSpec[] = [];
     for (let i = 0; i < count; i++) {
-      // Deterministic golden-ratio distribution so layout is balanced around center focal frame
       const theta = i * 2.39996;
       const ringRadius = 1.65 + (i % 5) * 0.46;
       const x = Math.cos(theta) * ringRadius * 1.35;
@@ -129,25 +151,17 @@ function PetalField({
             petalRefs.current[idx] = el;
           }}
           geometry={petalGeometry}
+          material={materials[idx % materials.length]}
           position={petal.basePos}
           rotation={petal.rot}
           scale={petal.scale}
-        >
-          <meshStandardMaterial
-            color={petal.color}
-            roughness={0.58}
-            metalness={0.04}
-            side={THREE.DoubleSide}
-            transparent
-            opacity={0.92}
-          />
-        </mesh>
+        />
       ))}
     </group>
   );
 }
 
-interface FloatingPetals3DProps {
+export interface FloatingPetals3DProps {
   pointer: { x: number; y: number };
   reducedMotion: boolean;
   flutterBoost?: boolean;
@@ -155,9 +169,19 @@ interface FloatingPetals3DProps {
   className?: string;
 }
 
+export function StaticPetalsFallback() {
+  return (
+    <svg viewBox="0 0 320 180" fill="none" aria-hidden="true" className="w-64 h-36 mx-auto opacity-75">
+      <ellipse cx="70" cy="54" rx="10" ry="5" transform="rotate(-24 70 54)" fill="#F4A7A9" />
+      <ellipse cx="250" cy="48" rx="9" ry="4.5" transform="rotate(28 250 48)" fill="#E96B4B" />
+      <ellipse cx="105" cy="136" rx="8" ry="4" transform="rotate(18 105 136)" fill="#F5C85B" />
+      <ellipse cx="226" cy="128" rx="10" ry="5" transform="rotate(-18 226 128)" fill="#FFF7EA" />
+    </svg>
+  );
+}
+
 /**
- * Refined, non-cartoonish Three.js backdrop of sculptural rose, mogra, and marigold petals
- * floating in soft sunlit parallax depth behind Indian wedding stationery plates.
+ * Lightweight Three.js backdrop of shared sculptural rose, mogra, and marigold petals.
  */
 export function FloatingPetals3D({
   pointer,
@@ -166,19 +190,10 @@ export function FloatingPetals3D({
   count = 20,
   className = "w-full h-full",
 }: FloatingPetals3DProps) {
-  const fallback = (
-    <svg viewBox="0 0 320 180" fill="none" aria-hidden="true" className="w-64 h-36 mx-auto opacity-75">
-      <ellipse cx="70" cy="54" rx="10" ry="5" transform="rotate(-24 70 54)" fill="#F4A7A9" />
-      <ellipse cx="250" cy="48" rx="9" ry="4.5" transform="rotate(28 250 48)" fill="#E96B4B" />
-      <ellipse cx="105" cy="136" rx="8" ry="4" transform="rotate(18 105 136)" fill="#F5C85B" />
-      <ellipse cx="226" cy="128" rx="10" ry="5" transform="rotate(-18 226 128)" fill="#FFF7EA" />
-    </svg>
-  );
-
   return (
-    <ThreeErrorBoundary fallback={fallback}>
+    <ThreeErrorBoundary fallback={<StaticPetalsFallback />}>
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         className={className}
@@ -196,3 +211,5 @@ export function FloatingPetals3D({
     </ThreeErrorBoundary>
   );
 }
+
+export default FloatingPetals3D;

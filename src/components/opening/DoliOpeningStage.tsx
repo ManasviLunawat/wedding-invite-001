@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { WEDDING_IMAGES } from "@/config/wedding";
+import { WEDDING_RESPONSIVE_IMAGES } from "@/config/wedding";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 interface DoliOpeningStageProps {
   parted: boolean;
@@ -23,7 +24,13 @@ function SilkCurtainSvg({ side }: { side: "left" | "right" }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id={`silk-${side}`} x1={isLeft ? "0%" : "100%"} y1="0%" x2={isLeft ? "100%" : "0%"} y2="0%">
+        <linearGradient
+          id={`silk-${side}`}
+          x1={isLeft ? "0%" : "100%"}
+          y1="0%"
+          x2={isLeft ? "100%" : "0%"}
+          y2="0%"
+        >
           <stop offset="0%" stopColor="#B83B52" />
           <stop offset="30%" stopColor="#E4647B" />
           <stop offset="62%" stopColor="#C13F58" />
@@ -31,7 +38,6 @@ function SilkCurtainSvg({ side }: { side: "left" | "right" }) {
           <stop offset="100%" stopColor="#9E2D43" />
         </linearGradient>
       </defs>
-      {/* Draped curtain body curving gracefully inward near the upper swag */}
       <path
         d={
           isLeft
@@ -41,7 +47,6 @@ function SilkCurtainSvg({ side }: { side: "left" | "right" }) {
         fill={`url(#silk-${side})`}
         fillOpacity="0.96"
       />
-      {/* Vertical silk pleat sheen lines */}
       <path
         d={isLeft ? "M 28 0 Q 34 90 25 180" : "M 72 0 Q 66 90 75 180"}
         stroke="#F7A9B8"
@@ -56,27 +61,21 @@ function SilkCurtainSvg({ side }: { side: "left" | "right" }) {
         opacity="0.35"
         fill="none"
       />
-      {/* Gold zari inner trim & scalloped tassel fringe */}
       <path
         d={isLeft ? "M 98 0 C 94 58, 90 115, 96 180" : "M 2 0 C 6 58, 10 115, 4 180"}
         stroke="#F5C85B"
         strokeWidth="3.2"
         fill="none"
       />
-      <path
-        d="M 4 176 L 96 176"
-        stroke="#F5C85B"
-        strokeWidth="3"
-      />
+      <path d="M 4 176 L 96 176" stroke="#F5C85B" strokeWidth="3" />
     </svg>
   );
 }
 
 /**
  * Interactive animated Bridal Doli & Dancing Baraatis centerpiece.
- * Renders the user-supplied heirloom procession artwork with synchronized
- * dhol-beat dance motion on the baraatis, graceful palanquin glide on the doli,
- * and silk window curtains that animate a playful bridal peek before drawing open.
+ * Priority-loaded with AVIF/WebP responsive sources, animated silk window curtains
+ * for the bridal peek, and gentle festive shimmer accents around the musicians.
  */
 export function DoliOpeningStage({
   parted,
@@ -111,20 +110,38 @@ export function DoliOpeningStage({
       transition={{ duration: 0.25 }}
       className="group relative mx-auto w-full max-w-[540px] sm:max-w-[640px] aspect-[1024/682] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4E1E22] rounded-2xl"
     >
-      {/* Unified soft warm ground shadow so separate animated sprite layers cast zero hard boxes */}
+      {/* Unified soft warm ground shadow + sunlit Doli aura */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-10 bottom-3 h-7 rounded-full bg-[#4E1E22]/12 blur-md"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-14 inset-y-4 rounded-full bg-[#FFF7EA]/65 blur-2xl"
+        className="pointer-events-none absolute inset-x-14 inset-y-4 rounded-full bg-[#FFF7EA]/70 blur-2xl"
       />
 
+      {/* Subtle drifting celebratory gold music & sparkle motes beside Dhol & Shehnai players */}
+      {!reducedMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20">
+          <motion.span
+            animate={{ y: [0, -10, 0], opacity: [0.45, 0.95, 0.45] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute left-[5%] top-[40%] font-serif text-base sm:text-lg text-[#C98E2B]"
+          >
+            ♪
+          </motion.span>
+          <motion.span
+            animate={{ y: [-3, -12, -3], opacity: [0.35, 0.9, 0.35] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+            className="absolute right-[6%] top-[38%] font-serif text-base sm:text-lg text-[#C8553D]"
+          >
+            ✦
+          </motion.span>
+        </div>
+      )}
+
       {/* Layer 1: Left Dancing Baraatis (Dhol Player & Pink Lehenga Dancer) */}
-      <motion.img
-        src={WEDDING_IMAGES.doliProcession}
-        alt=""
+      <motion.div
         aria-hidden="true"
         animate={
           reducedMotion
@@ -144,13 +161,19 @@ export function DoliOpeningStage({
           clipPath:
             "polygon(0% 45%, 19.5% 45%, 23% 65%, 24.5% 86%, 22% 96%, 0% 96%)",
         }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-      />
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <ResponsiveImage
+          asset={WEDDING_RESPONSIVE_IMAGES.doliProcession}
+          alt=""
+          ariaHidden
+          priority
+          className="h-full w-full object-contain"
+        />
+      </motion.div>
 
       {/* Layer 2: Right Dancing Baraati (Purple Lehenga Dancer) */}
-      <motion.img
-        src={WEDDING_IMAGES.doliProcession}
-        alt=""
+      <motion.div
         aria-hidden="true"
         animate={
           reducedMotion
@@ -170,8 +193,16 @@ export function DoliOpeningStage({
           clipPath:
             "polygon(86.5% 47%, 100% 47%, 100% 96%, 84.5% 94%, 86.2% 68%)",
         }}
-        className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-      />
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      >
+        <ResponsiveImage
+          asset={WEDDING_RESPONSIVE_IMAGES.doliProcession}
+          alt=""
+          ariaHidden
+          priority
+          className="h-full w-full object-contain"
+        />
+      </motion.div>
 
       {/* Layer 3: Center Bridal Doli, Bearers, Umbrellas & Shehnai Musician */}
       <motion.div
@@ -191,9 +222,10 @@ export function DoliOpeningStage({
         style={{ transformOrigin: "50% 65%" }}
         className="relative h-full w-full"
       >
-        <img
-          src={WEDDING_IMAGES.doliProcession}
+        <ResponsiveImage
+          asset={WEDDING_RESPONSIVE_IMAGES.doliProcession}
           alt="Wedding procession carrying Dulhan Meera in a floral Doli surrounded by dancing baraatis with dhol, shehnai, and royal umbrellas"
+          priority
           style={{
             clipPath:
               "polygon(0% 0%, 100% 0%, 100% 47%, 86.5% 47%, 86.2% 68%, 84.5% 94%, 84.5% 100%, 22% 100%, 22% 96%, 24.5% 86%, 23% 65%, 19.5% 45%, 0% 45%)",
@@ -201,7 +233,7 @@ export function DoliOpeningStage({
           className="h-full w-full object-contain"
         />
 
-        {/* Silk Peeking Curtains tucked neatly inside the Doli's golden arch above the pole */}
+        {/* Silk Peeking Curtains tucked neatly inside the Doli's golden arch */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute overflow-hidden rounded-t-[44%]"

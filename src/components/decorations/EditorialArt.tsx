@@ -347,3 +347,55 @@ export function JaipurMapSvg({ className = "w-full h-auto" }: { className?: stri
     </svg>
   );
 }
+
+/**
+ * Hand-etched Rajasthani lotus & paisley corner filigree for luxury stationery borders.
+ */
+export function CornerFiligreeSvg({
+  color = "#C98E2B",
+  className = "w-10 h-10",
+}: {
+  color?: string;
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className={className}>
+      <path d="M 6 58 L 6 12 Q 6 6 12 6 L 58 6" stroke={color} strokeWidth="1.4" />
+      <path d="M 12 52 L 12 18 Q 12 12 18 12 L 52 12" stroke={color} strokeWidth="0.7" opacity="0.65" />
+      <path d="M 12 12 C 18 14, 24 18, 26 26 C 18 24, 14 18, 12 12 Z" fill={color} fillOpacity="0.28" stroke={color} strokeWidth="0.9" />
+      <circle cx="12" cy="12" r="2.2" fill={color} />
+      <circle cx="32" cy="9" r="1.4" fill={color} opacity="0.7" />
+      <circle cx="9" cy="32" r="1.4" fill={color} opacity="0.7" />
+    </svg>
+  );
+}
+
+/**
+ * Delicate architectural mandala watermark backing for stationery blocks.
+ */
+export function MandalaWatermarkSvg({
+  color = "#4E1E22",
+  className = "w-72 h-72",
+}: {
+  color?: string;
+  className?: string;
+}) {
+  const petals = Array.from({ length: 12 }, (_, i) => i * 30);
+  return (
+    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true" className={className}>
+      <circle cx="120" cy="120" r="106" stroke={color} strokeWidth="0.9" strokeDasharray="3 5" />
+      <circle cx="120" cy="120" r="82" stroke={color} strokeWidth="1" />
+      <circle cx="120" cy="120" r="52" stroke={color} strokeWidth="0.8" />
+      {petals.map((deg) => (
+        <g key={deg} transform={`rotate(${deg} 120 120)`}>
+          <path
+            d="M 120 38 C 127 54, 127 72, 120 84 C 113 72, 113 54, 120 38 Z"
+            stroke={color}
+            strokeWidth="0.9"
+          />
+          <circle cx="120" cy="24" r="2.5" fill={color} />
+        </g>
+      ))}
+    </svg>
+  );
+}

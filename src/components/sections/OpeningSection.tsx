@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
 import { OpeningScene3D } from "@/components/three/OpeningScene3D";
 import { DoliOpeningStage } from "@/components/opening/DoliOpeningStage";
-import { IndianToranSvg } from "@/components/decorations/EditorialArt";
+import { CornerFiligreeSvg, IndianToranSvg } from "@/components/decorations/EditorialArt";
 
 interface OpeningSectionProps {
   isOpen: boolean;
@@ -70,7 +70,12 @@ export function OpeningSection({ isOpen, onRevealComplete }: OpeningSectionProps
           <div
             aria-hidden="true"
             className="pointer-events-none fixed inset-4 sm:inset-6 border border-[#C8553D]/30"
-          />
+          >
+            <CornerFiligreeSvg className="absolute top-1.5 left-1.5 w-8 h-8 sm:w-11 sm:h-11 opacity-75" />
+            <CornerFiligreeSvg className="absolute top-1.5 right-1.5 w-8 h-8 sm:w-11 sm:h-11 rotate-90 opacity-75" />
+            <CornerFiligreeSvg className="absolute bottom-1.5 left-1.5 w-8 h-8 sm:w-11 sm:h-11 -rotate-90 opacity-75" />
+            <CornerFiligreeSvg className="absolute bottom-1.5 right-1.5 w-8 h-8 sm:w-11 sm:h-11 rotate-180 opacity-75" />
+          </div>
 
           {/* Subtle Three.js floating rose & marigold petals */}
           <div

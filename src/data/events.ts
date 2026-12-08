@@ -1,4 +1,4 @@
-import { WEDDING_IMAGES } from "@/config/wedding";
+import { makeEventPhotoAsset, WEDDING_IMAGES, type ResponsiveAsset } from "@/config/wedding";
 
 export type FunctionArtworkId =
   | "haldi"
@@ -18,10 +18,10 @@ export interface WeddingFunction {
   attire: string;
   description: string;
   image: string;
+  asset: ResponsiveAsset;
   imageAlt: string;
   calendarStartUtc: string;
   calendarEndUtc: string;
-  /** Distinct stationery colour palette per function */
   palette: {
     bg: string;
     accent: string;
@@ -30,7 +30,6 @@ export interface WeddingFunction {
     ink: string;
     mutedInk: string;
   };
-  /** Editorial rotation/offset for asymmetrical stationery stack */
   tiltClass: string;
 }
 
@@ -47,6 +46,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     description:
       "A bright winter morning of fresh turmeric paste, petal showers, chilled kesar thandai, and sunlit folk melodies around the courtyard fountain.",
     image: WEDDING_IMAGES.eventHaldi,
+    asset: makeEventPhotoAsset("event-haldi"),
     imageAlt:
       "Sunlit courtyard decorated with marigold garlands and brass bowls of turmeric for the Haldi ceremony",
     calendarStartUtc: "20270214T050000Z",
@@ -73,6 +73,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     description:
       "Set among manicured hedges and warm peach parasols with master Jaipur henna artists, artisan lac bangles, and acoustic melodies.",
     image: WEDDING_IMAGES.eventMehendi,
+    asset: makeEventPhotoAsset("event-mehendi"),
     imageAlt:
       "Intricate bridal henna mehendi patterns with sage green drapes and embroidered cushions",
     calendarStartUtc: "20270214T100000Z",
@@ -99,6 +100,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     description:
       "An evening of choreographed family performances, contemporary Sufi fusion, warm fairy lights, and dancing under the winter Jaipur sky.",
     image: WEDDING_IMAGES.eventSangeet,
+    asset: makeEventPhotoAsset("event-sangeet"),
     imageAlt:
       "Palace terrace decorated with vibrant canopies, fairy lights, and brass lanterns for the Sangeet night",
     calendarStartUtc: "20270214T140000Z",
@@ -125,6 +127,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     description:
       "A joyful dhol-led baraat arriving at the palace gates, followed by the sunset varmala exchange and seven timeless vows around the sacred fire.",
     image: WEDDING_IMAGES.eventWedding,
+    asset: makeEventPhotoAsset("event-wedding"),
     imageAlt:
       "Traditional Indian wedding mandap adorned with roses, marigolds, and glowing sacred fire at dusk",
     calendarStartUtc: "20270215T110000Z",
@@ -151,6 +154,7 @@ export const WEDDING_FUNCTIONS: WeddingFunction[] = [
     description:
       "Long candlelit tables, regional Rajasthani culinary courses, live strings, and an unhurried evening celebrating with everyone dear to us.",
     image: WEDDING_IMAGES.eventReception,
+    asset: makeEventPhotoAsset("event-reception"),
     imageAlt:
       "Candlelit wedding reception tables dressed in warm cream linens, floral centerpieces, and brass candelabras",
     calendarStartUtc: "20270215T150000Z",

@@ -5,6 +5,7 @@ import { WEDDING_CONFIG } from "@/config/wedding";
 import { WEDDING_FUNCTIONS } from "@/data/events";
 import { EventArtSvg } from "@/components/decorations/EditorialArt";
 import { buildGoogleCalendarUrl } from "@/lib/calendar";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 /**
  * Section 3 — Wedding Functions Itinerary.
@@ -111,10 +112,11 @@ export function CelebrationsSection() {
                 className="border border-[#4E1E22]/35 bg-[#FFF7EA] text-[#4E1E22] stationery-card overflow-hidden"
               >
                 <div className="grid grid-cols-1 md:grid-cols-12">
-                  <div className="md:col-span-5 aspect-[4/3] md:aspect-auto border-b md:border-b-0 md:border-r border-[#4E1E22]/25 overflow-hidden">
-                    <img
-                      src={selected.image}
+                  <div className="md:col-span-5 aspect-[4/3] md:aspect-auto bg-[#F5E3C8] border-b md:border-b-0 md:border-r border-[#4E1E22]/25 overflow-hidden">
+                    <ResponsiveImage
+                      asset={selected.asset}
                       alt={selected.imageAlt}
+                      progressive
                       className="h-full w-full object-cover"
                     />
                   </div>

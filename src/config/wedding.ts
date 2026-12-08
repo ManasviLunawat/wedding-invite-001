@@ -3,6 +3,15 @@
  * Edit names, dates, venue, and events cleanly here or in src/data/events.ts.
  */
 
+export interface ResponsiveAsset {
+  fallback: string;
+  avifSrcSet: string;
+  webpSrcSet: string;
+  sizes: string;
+  width: number;
+  height: number;
+}
+
 export const WEDDING_IMAGES = {
   doliProcession: "/images/doli-procession.png",
   heroCouple: "/images/hero-couple.jpg",
@@ -13,6 +22,44 @@ export const WEDDING_IMAGES = {
   eventWedding: "/images/event-wedding.jpg",
   eventReception: "/images/event-reception.jpg",
 } as const;
+
+export function makeEventPhotoAsset(stem: string): ResponsiveAsset {
+  return {
+    fallback: `/images/${stem}.jpg`,
+    avifSrcSet: `/images/${stem}-480.avif 480w, /images/${stem}-840.avif 840w`,
+    webpSrcSet: `/images/${stem}-480.webp 480w, /images/${stem}-840.webp 840w`,
+    sizes: "(max-width: 768px) 92vw, 320px",
+    width: 840,
+    height: 564,
+  };
+}
+
+export const WEDDING_RESPONSIVE_IMAGES = {
+  doliProcession: {
+    fallback: WEDDING_IMAGES.doliProcession,
+    avifSrcSet: "/images/doli-procession-640.avif 640w, /images/doli-procession.avif 1024w",
+    webpSrcSet: "/images/doli-procession-640.webp 640w, /images/doli-procession.webp 1024w",
+    sizes: "(max-width: 640px) 92vw, 640px",
+    width: 1024,
+    height: 682,
+  },
+  heroCouple: {
+    fallback: WEDDING_IMAGES.heroCouple,
+    avifSrcSet: "/images/hero-couple-640.avif 640w, /images/hero-couple-1024.avif 1024w",
+    webpSrcSet: "/images/hero-couple-640.webp 640w, /images/hero-couple-1024.webp 1024w",
+    sizes: "(max-width: 1024px) 92vw, 512px",
+    width: 1024,
+    height: 572,
+  },
+  venuePalace: {
+    fallback: WEDDING_IMAGES.venuePalace,
+    avifSrcSet: "/images/venue-palace-480.avif 480w, /images/venue-palace-840.avif 840w",
+    webpSrcSet: "/images/venue-palace-480.webp 480w, /images/venue-palace-840.webp 840w",
+    sizes: "(max-width: 1024px) 92vw, 512px",
+    width: 840,
+    height: 564,
+  },
+} as const satisfies Record<string, ResponsiveAsset>;
 
 export const WEDDING_CONFIG = {
   blessing: {

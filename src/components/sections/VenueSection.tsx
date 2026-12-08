@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Compass, MapPin, Plane } from "lucide-react";
-import { WEDDING_CONFIG, WEDDING_IMAGES } from "@/config/wedding";
+import { WEDDING_CONFIG, WEDDING_RESPONSIVE_IMAGES } from "@/config/wedding";
 import { JaipurMapSvg, JharokhaArchSvg } from "@/components/decorations/EditorialArt";
+import { ResponsiveImage } from "@/components/ui/ResponsiveImage";
 
 /**
  * Section 6 — The Venue.
@@ -83,9 +84,10 @@ export function VenueSection() {
                 className="jharokha-arch-top absolute -bottom-3 -right-3 sm:-bottom-5 sm:-right-5 inset-0 border border-[#4E1E22]/35 bg-[#F5C85B]"
               />
               <div className="jharokha-arch-top relative aspect-[4/5] overflow-hidden border-2 border-[#4E1E22]/50 bg-[#F8E8CE] stationery-card">
-                <img
-                  src={WEDDING_IMAGES.venuePalace}
+                <ResponsiveImage
+                  asset={WEDDING_RESPONSIVE_IMAGES.venuePalace}
                   alt="Surya Mahal Heritage Haveli in Jaipur illuminated at twilight"
+                  progressive
                   className="h-full w-full object-cover"
                 />
                 <JharokhaArchSvg

@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { CalendarPlus, ExternalLink } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
 import { buildGoogleCalendarUrl, downloadWeddingIcs } from "@/lib/calendar";
-import { LotusDividerSvg } from "@/components/decorations/EditorialArt";
+import { LotusDividerSvg, MandalaWatermarkSvg } from "@/components/decorations/EditorialArt";
 
 interface CountdownState {
   days: number;
@@ -61,7 +61,15 @@ export function CountdownSection({ onToast }: CountdownSectionProps) {
       id="countdown"
       className="relative overflow-hidden border-t border-[#4E1E22]/20 bg-[#F4A7A9] py-12 sm:py-16 text-[#4E1E22]"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 text-center">
+      <MandalaWatermarkSvg
+        color="#4E1E22"
+        className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.07]"
+      />
+      <MandalaWatermarkSvg
+        color="#4E1E22"
+        className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.07]"
+      />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8 text-center">
         <span
           className="inline-block rounded-full border border-[#4E1E22]/35 bg-[#F8E8CE] px-4 py-1 text-[11px] font-bold uppercase tracking-[0.18em]"
           style={{ fontFamily: "var(--font-display)" }}

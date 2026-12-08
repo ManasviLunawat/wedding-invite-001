@@ -3,7 +3,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Send } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
 import { submitRsvp, type RsvpResult } from "@/lib/rsvp";
-import { LotusDividerSvg, StationerySealSvg } from "@/components/decorations/EditorialArt";
+import {
+  CornerFiligreeSvg,
+  LotusDividerSvg,
+  MandalaWatermarkSvg,
+  StationerySealSvg,
+} from "@/components/decorations/EditorialArt";
 
 /**
  * Section 8 — RSVP.
@@ -55,7 +60,11 @@ export function RsvpSection() {
       id="rsvp"
       className="relative overflow-hidden border-t border-[#4E1E22]/20 bg-[#F5C85B] py-14 sm:py-18 text-[#4E1E22]"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+      <MandalaWatermarkSvg
+        color="#4E1E22"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-[0.055]"
+      />
+      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
         <div className="text-center">
           <span
             className="inline-block rounded-full border border-[#4E1E22]/35 bg-[#F8E8CE] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em]"
@@ -78,7 +87,12 @@ export function RsvpSection() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-2.5 border border-[#C8553D]/25"
-          />
+          >
+            <CornerFiligreeSvg className="absolute top-1 left-1 w-7 h-7 opacity-65" />
+            <CornerFiligreeSvg className="absolute top-1 right-1 w-7 h-7 rotate-90 opacity-65" />
+            <CornerFiligreeSvg className="absolute bottom-1 left-1 w-7 h-7 -rotate-90 opacity-65" />
+            <CornerFiligreeSvg className="absolute bottom-1 right-1 w-7 h-7 rotate-180 opacity-65" />
+          </div>
 
           <AnimatePresence mode="wait">
             {confirmed ? (
